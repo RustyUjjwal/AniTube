@@ -4,17 +4,89 @@
   --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-app-bg: var(--theme-bg);
+  --color-app-surface: var(--theme-surface);
+  --color-app-surface-hover: var(--theme-surface-hover);
+
+  --color-app-border-strong: var(--theme-border-strong);
+  --color-app-border: var(--theme-border);
+
+  --color-app-heading: var(--theme-heading);
+  --color-app-text: var(--theme-text);
+  --color-app-text-muted: var(--theme-text-muted);
+  --color-app-text-faint: var(--theme-text-faint);
+
+  --color-app-accent: var(--theme-accent);
+  --color-app-accent-hover: var(--theme-accent-hover);
+  --color-app-on-accent: var(--theme-on-accent);
+  --color-app-success: var(--theme-success);
+  --color-app-warning: var(--theme-warning);
+  --color-app-error: var(--theme-error);
 }
 
+/*
+ * Theme tokens. Light = PaperColor Light, dark = GitHub Dark. The `dark` class on <html>
+ * is toggled by useTheme(). Success / warning / on-accent are additions so status colours
+ * and text on accent buttons keep WCAG AA contrast in both modes.
+ */
 @layer base {
+  :root {
+    /* PaperColor Light */
+    --theme-bg: #eeeeee;
+    --theme-surface: #ffffff;
+    --theme-surface-hover: #f5f5f5;
+
+    --theme-border-strong: #b0b0b0;
+    --theme-border: #d0d0d0;
+
+    --theme-heading: #111111;
+    --theme-text: #444444;
+    --theme-text-muted: #666666;
+    --theme-text-faint: #a0a0a0;
+
+    --theme-accent: #005f87;
+    --theme-accent-hover: #004d73;
+    --theme-on-accent: #ffffff;
+    --theme-success: #177232;
+    --theme-warning: #8a5d00;
+    --theme-error: #d7005f;
+  }
+
+  .dark {
+    /* GitHub Dark */
+    --theme-bg: #0d1117;
+    --theme-surface: #161b22;
+    --theme-surface-hover: #21262d;
+
+    --theme-border-strong: #8b949e;
+    --theme-border: #30363d;
+
+    --theme-heading: #f0f6fc;
+    --theme-text: #c9d1d9;
+    --theme-text-muted: #8b949e;
+    --theme-text-faint: #6e7681;
+
+    --theme-accent: #58a6ff;
+    --theme-accent-hover: #388bfd;
+    --theme-on-accent: #0d1117;
+    --theme-success: #3fb950;
+    --theme-warning: #d29922;
+    --theme-error: #f85149;
+  }
+
   html {
     font-family: var(--font-sans);
+    color-scheme: light;
+  }
+
+  html.dark {
     color-scheme: dark;
   }
 
   body {
-    background-color: #080a0f;
-    color: #f1f5f9;
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
     letter-spacing: 0.008em;
   }
 
@@ -25,9 +97,9 @@
     text-wrap: balance;
   }
 
-  /* Priority 1 Accessibility: Consistent, unmistakable keyboard focus rings */
+  /* Consistent, unmistakable keyboard focus rings */
   :is(button, a, input, select, textarea, [tabindex]):focus-visible {
-    outline: 2px solid #38bdf8;
+    outline: 2px solid var(--theme-accent);
     outline-offset: 2px;
   }
 }
@@ -40,7 +112,7 @@
   font-family: var(--font-display);
 }
 
-/* Subtle dark scrollbars */
+/* Subtle scrollbars that follow the theme */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -51,12 +123,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.2);
+  background: color-mix(in srgb, var(--theme-text-muted) 30%, transparent);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.35);
+  background: color-mix(in srgb, var(--theme-text-muted) 50%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {

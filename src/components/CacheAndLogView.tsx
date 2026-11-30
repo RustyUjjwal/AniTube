@@ -130,49 +130,49 @@ export const CacheAndLogView: React.FC<CacheAndLogViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Unboxed Summary Strip + Global Search */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/[0.08]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-app-border">
         <div className="grid grid-cols-3 gap-6 sm:gap-10">
           <div>
-            <span className="text-xs text-slate-400 block">Cached Playlists</span>
-            <span className="text-2xl font-display font-bold text-slate-100 tabular-nums mt-0.5 block">
+            <span className="text-xs text-app-text-muted block">Cached Playlists</span>
+            <span className="text-2xl font-display font-bold text-app-heading tabular-nums mt-0.5 block">
               {allCacheEntries.length}
             </span>
           </div>
-          <div className="border-l border-white/[0.08] pl-6">
-            <span className="text-xs text-slate-400 block">Scrobbled Episodes</span>
-            <span className="text-2xl font-display font-bold text-emerald-400 tabular-nums mt-0.5 block">
+          <div className="border-l border-app-border pl-6">
+            <span className="text-xs text-app-text-muted block">Scrobbled Episodes</span>
+            <span className="text-2xl font-display font-bold text-app-success tabular-nums mt-0.5 block">
               {activeCount}
             </span>
           </div>
-          <div className="border-l border-white/[0.08] pl-6">
-            <span className="text-xs text-slate-400 block">Undone Rollbacks</span>
-            <span className="text-2xl font-display font-bold text-amber-400 tabular-nums mt-0.5 block">
+          <div className="border-l border-app-border pl-6">
+            <span className="text-xs text-app-text-muted block">Undone Rollbacks</span>
+            <span className="text-2xl font-display font-bold text-app-warning tabular-nums mt-0.5 block">
               {undoneCount}
             </span>
           </div>
         </div>
 
         <div className="relative w-full md:w-72">
-          <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-app-text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search playlists, series, or channels…"
             aria-label="Search playlist cache and scrobble history"
-            className="w-full min-h-[42px] pl-10 pr-4 py-2 text-xs bg-[#10141E] border border-white/[0.1] rounded-lg text-slate-100 focus:border-sky-400"
+            className="w-full min-h-[42px] pl-10 pr-4 py-2 text-xs bg-app-surface border border-app-border rounded-lg text-app-heading focus:border-app-accent"
           />
         </div>
       </div>
 
       {/* Section 1: Playlist ID -> AniList Media ID Cache */}
-      <section className="bg-[#10141E] border border-white/[0.08] rounded-xl overflow-hidden">
-        <div className="px-6 py-4 border-b border-white/[0.07] flex flex-wrap items-center justify-between gap-3">
+      <section className="bg-app-surface border border-app-border rounded-xl overflow-hidden">
+        <div className="px-6 py-4 border-b border-app-border flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-semibold text-slate-100">
+            <h2 className="text-base font-semibold text-app-heading">
               Playlist-to-AniList Cache (chrome.storage.local)
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-app-text-muted mt-0.5">
               Maps each YouTube playlist ID to an AniList Media ID so Page.media search runs once per series.
             </p>
           </div>
@@ -180,7 +180,7 @@ export const CacheAndLogView: React.FC<CacheAndLogViewProps> = ({
             <button
               type="button"
               onClick={onClearPlaylistCache}
-              className="min-h-[38px] px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white bg-[#0B0E16] border border-white/[0.1] hover:border-white/[0.2] rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="min-h-[38px] px-3.5 py-1.5 text-xs font-medium text-app-text hover:text-app-heading bg-app-bg border border-app-border hover:border-app-border-strong rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               Clear Cache
             </button>
@@ -189,12 +189,12 @@ export const CacheAndLogView: React.FC<CacheAndLogViewProps> = ({
 
         {filteredCacheEntries.length === 0 ? (
           <div className="px-6 py-12 text-center">
-            <p className="text-sm font-medium text-slate-200">
+            <p className="text-sm font-medium text-app-text">
               {allCacheEntries.length === 0
                 ? 'No cached playlist mappings yet'
                 : 'No cached playlists match your search'}
             </p>
-            <p className="text-xs text-slate-400 mt-1 max-w-md mx-auto">
+            <p className="text-xs text-app-text-muted mt-1 max-w-md mx-auto">
               {allCacheEntries.length === 0
                 ? 'Scrobble an episode on YouTube or cache a series from the Parser tab to populate the playlist map.'
                 : 'Try clearing the search query to inspect all cached series.'}
@@ -204,7 +204,7 @@ export const CacheAndLogView: React.FC<CacheAndLogViewProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-white/[0.07] text-xs text-slate-400 bg-[#0C1018]">
+                <tr className="border-b border-app-border text-xs text-app-text-muted bg-app-surface-hover">
                   <th className="py-3 px-6 font-medium">YouTube Playlist ID</th>
                   <th className="py-3 px-4 font-medium">AniList Series</th>
                   <th className="py-3 px-4 font-medium text-right">Media ID</th>
@@ -213,10 +213,10 @@ export const CacheAndLogView: React.FC<CacheAndLogViewProps> = ({
                   <th className="py-3 px-6 font-medium text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.06] text-sm">
+              <tbody className="divide-y divide-app-border text-sm">
                 {filteredCacheEntries.map((entry) => (
-                  <tr key={entry.playlistId} className="hover:bg-white/[0.025] transition-colors">
-                    <td className="py-3.5 px-6 font-mono text-xs text-slate-300 whitespace-nowrap">
+                  <tr key={entry.playlistId} className="hover:bg-app-surface-hover transition-colors">
+                    <td className="py-3.5 px-6 font-mono text-xs text-app-text whitespace-nowrap">
                       {entry.playlistId}
                     </td>
                     <td className="py-3.5 px-4">
@@ -226,30 +226,30 @@ export const CacheAndLogView: React.FC<CacheAndLogViewProps> = ({
                             src={entry.coverImage}
                             alt={entry.mediaTitle}
                             referrerPolicy="no-referrer"
-                            className="w-7 h-10 rounded object-cover shrink-0 border border-white/10"
+                            className="w-7 h-10 rounded object-cover shrink-0 border border-app-border"
                           />
                         ) : (
-                          <div className="w-7 h-10 rounded bg-slate-800 shrink-0" />
+                          <div className="w-7 h-10 rounded bg-app-surface-hover shrink-0" />
                         )}
                         <a
                           href={entry.siteUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-sm font-medium text-slate-100 hover:text-sky-300 inline-flex items-center gap-1.5"
+                          className="text-sm font-medium text-app-heading hover:text-app-accent inline-flex items-center gap-1.5"
                         >
                           <span>{entry.mediaTitle}</span>
-                          <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
+                          <ExternalLink className="w-3.5 h-3.5 text-app-text-muted" />
                         </a>
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono text-xs text-sky-300 tabular-nums whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-right font-mono text-xs text-app-accent tabular-nums whitespace-nowrap">
                       {entry.mediaId}
                     </td>
-                    <td className="py-3.5 px-4 text-xs text-slate-400 whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-xs text-app-text-muted whitespace-nowrap">
                       {entry.channelName} ·{' '}
                       {entry.source === 'manual' ? 'Manual override' : 'Auto matched'}
                     </td>
-                    <td className="py-3.5 px-4 text-right text-xs text-slate-400 tabular-nums whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-right text-xs text-app-text-muted tabular-nums whitespace-nowrap">
                       {formatTimestamp(entry.cachedAt)}
                     </td>
                     <td className="py-3.5 px-6 text-right whitespace-nowrap">
@@ -257,7 +257,7 @@ export const CacheAndLogView: React.FC<CacheAndLogViewProps> = ({
                         <button
                           type="button"
                           onClick={() => handleOpenRemap(entry)}
-                          className="min-h-[34px] px-2.5 text-xs font-medium text-sky-400 hover:text-sky-300 cursor-pointer"
+                          className="min-h-[34px] px-2.5 text-xs font-medium text-app-accent hover:text-app-accent cursor-pointer"
                         >
                           Remap
                         </button>
@@ -265,7 +265,7 @@ export const CacheAndLogView: React.FC<CacheAndLogViewProps> = ({
                           type="button"
                           onClick={() => onDeletePlaylistMapping(entry.playlistId)}
                           aria-label={`Delete mapping for ${entry.mediaTitle}`}
-                          className="inline-flex items-center justify-center w-8 h-8 text-slate-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors cursor-pointer"
+                          className="inline-flex items-center justify-center w-8 h-8 text-app-text-muted hover:text-app-error hover:bg-app-error/10 rounded-lg transition-colors cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -280,15 +280,15 @@ export const CacheAndLogView: React.FC<CacheAndLogViewProps> = ({
 
         {/* Inline Remap Drawer */}
         {remappingPlaylistId && (
-          <div className="p-5 border-t border-white/[0.08] bg-[#0C1018] space-y-3.5">
+          <div className="p-5 border-t border-app-border bg-app-surface-hover space-y-3.5">
             <div className="flex items-center justify-between gap-4">
-              <div className="text-xs text-slate-300">
-                Remap playlist <span className="font-mono text-sky-300">{remappingPlaylistId}</span>
+              <div className="text-xs text-app-text">
+                Remap playlist <span className="font-mono text-app-accent">{remappingPlaylistId}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setRemappingPlaylistId(null)}
-                className="w-8 h-8 inline-flex items-center justify-center text-slate-400 hover:text-white rounded-lg cursor-pointer"
+                className="w-8 h-8 inline-flex items-center justify-center text-app-text-muted hover:text-app-heading rounded-lg cursor-pointer"
                 aria-label="Close remap panel"
               >
                 <X className="w-4 h-4" />
@@ -296,18 +296,18 @@ export const CacheAndLogView: React.FC<CacheAndLogViewProps> = ({
             </div>
             <form onSubmit={handleRunRemapSearch} className="flex gap-2.5">
               <div className="relative flex-1">
-                <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-app-text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={remapQuery}
                   onChange={(e) => setRemapQuery(e.target.value)}
                   placeholder="Search AniList for the correct series…"
-                  className="w-full min-h-[40px] pl-10 pr-3 py-2 text-xs bg-[#0B0E16] border border-white/[0.1] rounded-lg text-slate-100 focus:border-sky-400"
+                  className="w-full min-h-[40px] pl-10 pr-3 py-2 text-xs bg-app-bg border border-app-border rounded-lg text-app-heading focus:border-app-accent"
                 />
               </div>
               <button
                 type="submit"
-                className="min-h-[40px] px-4 py-2 text-xs font-semibold text-white bg-sky-500 hover:bg-sky-400 rounded-lg cursor-pointer whitespace-nowrap shrink-0"
+                className="min-h-[40px] px-4 py-2 text-xs font-semibold text-app-on-accent bg-app-accent hover:bg-app-accent-hover rounded-lg cursor-pointer whitespace-nowrap shrink-0"
               >
                 Search AniList
               </button>
@@ -317,7 +317,7 @@ export const CacheAndLogView: React.FC<CacheAndLogViewProps> = ({
                 {[0, 1, 2].map((s) => (
                   <div
                     key={s}
-                    className="h-16 rounded-lg bg-white/[0.05] animate-pulse"
+                    className="h-16 rounded-lg bg-app-border animate-pulse"
                   />
                 ))}
               </div>
@@ -328,23 +328,23 @@ export const CacheAndLogView: React.FC<CacheAndLogViewProps> = ({
                     key={cand.id}
                     type="button"
                     onClick={() => handleApplyRemap(cand)}
-                    className="p-2.5 rounded-lg bg-[#0B0E16] hover:bg-white/[0.06] border border-white/[0.08] text-left flex items-center gap-3 transition-colors cursor-pointer"
+                    className="p-2.5 rounded-lg bg-app-bg hover:bg-app-surface-hover border border-app-border text-left flex items-center gap-3 transition-colors cursor-pointer"
                   >
                     {cand.coverImage.medium ? (
                       <img
                         src={cand.coverImage.medium}
                         alt={getDisplayTitle(cand)}
                         referrerPolicy="no-referrer"
-                        className="w-8 h-11 rounded object-cover shrink-0 border border-white/10"
+                        className="w-8 h-11 rounded object-cover shrink-0 border border-app-border"
                       />
                     ) : (
-                      <div className="w-8 h-11 rounded bg-slate-800 shrink-0" />
+                      <div className="w-8 h-11 rounded bg-app-surface-hover shrink-0" />
                     )}
                     <div className="min-w-0">
-                      <p className="text-xs font-medium text-slate-100 truncate">
+                      <p className="text-xs font-medium text-app-heading truncate">
                         {getDisplayTitle(cand)}
                       </p>
-                      <p className="text-[11px] font-mono text-slate-400 tabular-nums mt-0.5">
+                      <p className="text-[11px] font-mono text-app-text-muted tabular-nums mt-0.5">
                         ID {cand.id} · {cand.seasonYear ?? 'TBA'} · {cand.episodes ?? '?'} eps
                       </p>
                     </div>
@@ -357,17 +357,17 @@ export const CacheAndLogView: React.FC<CacheAndLogViewProps> = ({
       </section>
 
       {/* Section 2: Scrobble History Ledger */}
-      <section className="bg-[#10141E] border border-white/[0.08] rounded-xl overflow-hidden">
-        <div className="px-6 py-4 border-b border-white/[0.07] flex flex-wrap items-center justify-between gap-3">
+      <section className="bg-app-surface border border-app-border rounded-xl overflow-hidden">
+        <div className="px-6 py-4 border-b border-app-border flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-semibold text-slate-100">Scrobble Activity Log</h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <h2 className="text-base font-semibold text-app-heading">Scrobble Activity Log</h2>
+            <p className="text-xs text-app-text-muted mt-0.5">
               Complete history of SaveMediaListEntry progress updates with one-click Undo rollback.
             </p>
           </div>
           <div className="flex items-center gap-3">
             <div
-              className="flex items-center gap-1 p-1 bg-[#0B0E16] border border-white/[0.08] rounded-lg"
+              className="flex items-center gap-1 p-1 bg-app-bg border border-app-border rounded-lg"
               role="group"
               aria-label="Filter scrobble records by status"
             >
@@ -379,8 +379,8 @@ export const CacheAndLogView: React.FC<CacheAndLogViewProps> = ({
                   onClick={() => setLogFilter(tab)}
                   className={`min-h-[32px] px-3 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     logFilter === tab
-                      ? 'bg-white/[0.12] text-white'
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'bg-app-border text-app-heading'
+                      : 'text-app-text-muted hover:text-app-text'
                   }`}
                 >
                   {tab === 'all' ? 'All' : tab === 'active' ? 'Scrobbled' : 'Undone'}
@@ -391,7 +391,7 @@ export const CacheAndLogView: React.FC<CacheAndLogViewProps> = ({
               <button
                 type="button"
                 onClick={onClearScrobbleLog}
-                className="min-h-[38px] px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white bg-[#0B0E16] border border-white/[0.1] hover:border-white/[0.2] rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="min-h-[38px] px-3.5 py-1.5 text-xs font-medium text-app-text hover:text-app-heading bg-app-bg border border-app-border hover:border-app-border-strong rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 Clear Log
               </button>
@@ -401,8 +401,8 @@ export const CacheAndLogView: React.FC<CacheAndLogViewProps> = ({
 
         {filteredLog.length === 0 ? (
           <div className="px-6 py-12 text-center">
-            <p className="text-sm font-medium text-slate-200">No scrobble records found</p>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-sm font-medium text-app-text">No scrobble records found</p>
+            <p className="text-xs text-app-text-muted mt-1">
               Watch an episode past your scrobble threshold on an allowlisted channel to record an entry here.
             </p>
           </div>
@@ -410,7 +410,7 @@ export const CacheAndLogView: React.FC<CacheAndLogViewProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-white/[0.07] text-xs text-slate-400 bg-[#0C1018]">
+                <tr className="border-b border-app-border text-xs text-app-text-muted bg-app-surface-hover">
                   <th className="py-3 px-6 font-medium">Series</th>
                   <th className="py-3 px-4 font-medium">Channel</th>
                   <th className="py-3 px-4 font-medium text-right">Progress Delta</th>
@@ -419,30 +419,30 @@ export const CacheAndLogView: React.FC<CacheAndLogViewProps> = ({
                   <th className="py-3 px-6 font-medium text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.06] text-sm">
+              <tbody className="divide-y divide-app-border text-sm">
                 {filteredLog.map((rec) => (
-                  <tr key={rec.id} className="hover:bg-white/[0.025] transition-colors">
+                  <tr key={rec.id} className="hover:bg-app-surface-hover transition-colors">
                     <td className="py-3.5 px-6">
-                      <div className="font-medium text-slate-100">{rec.mediaTitle}</div>
-                      <div className="text-xs text-slate-500 truncate max-w-xs mt-0.5">
+                      <div className="font-medium text-app-heading">{rec.mediaTitle}</div>
+                      <div className="text-xs text-app-text-muted truncate max-w-xs mt-0.5">
                         {rec.videoTitle}
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 text-xs text-slate-300 whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-xs text-app-text whitespace-nowrap">
                       {rec.channelName}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono text-xs text-slate-200 tabular-nums whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-right font-mono text-xs text-app-text tabular-nums whitespace-nowrap">
                       Ep {rec.previousProgress} → Ep {rec.episodeNumber}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono text-xs text-slate-400 tabular-nums whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-right font-mono text-xs text-app-text-muted tabular-nums whitespace-nowrap">
                       {(rec.progressRatioAtTrigger * 100).toFixed(0)}% ·{' '}
                       {formatTimestamp(rec.timestamp)}
                     </td>
                     <td className="py-3.5 px-4 text-xs whitespace-nowrap">
                       {rec.status === 'synced' ? (
-                        <span className="text-emerald-400 font-medium">Synced to AniList</span>
+                        <span className="text-app-success font-medium">Synced to AniList</span>
                       ) : (
-                        <span className="text-amber-400 font-medium">Undone</span>
+                        <span className="text-app-warning font-medium">Undone</span>
                       )}
                     </td>
                     <td className="py-3.5 px-6 text-right whitespace-nowrap">
@@ -451,7 +451,7 @@ export const CacheAndLogView: React.FC<CacheAndLogViewProps> = ({
                           type="button"
                           onClick={() => handleUndo(rec.id)}
                           disabled={undoingId === rec.id}
-                          className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 text-xs font-medium text-slate-200 bg-[#0B0E16] hover:bg-white/[0.08] border border-white/[0.12] rounded-lg transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0"
+                          className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 text-xs font-medium text-app-text bg-app-bg hover:bg-app-surface-hover border border-app-border-strong rounded-lg transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0"
                         >
                           {undoingId === rec.id ? (
                             <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -461,7 +461,7 @@ export const CacheAndLogView: React.FC<CacheAndLogViewProps> = ({
                           {undoingId === rec.id ? 'Undoing…' : 'Undo'}
                         </button>
                       ) : (
-                        <span className="text-xs text-slate-500">Reverted</span>
+                        <span className="text-xs text-app-text-muted">Reverted</span>
                       )}
                     </td>
                   </tr>

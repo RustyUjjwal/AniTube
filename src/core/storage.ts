@@ -22,6 +22,7 @@ export const STORAGE_KEYS = {
   SETTINGS: 'anitube_settings',
   AUTH: 'anitube_auth',
   LAST_VIEW: 'anitube_last_view',
+  THEME: 'anitube_theme',
 } as const;
 
 export const DEFAULT_SETTINGS: ScrobblerSettings = {

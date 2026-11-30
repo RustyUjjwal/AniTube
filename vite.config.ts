@@ -1,5 +1,6 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import fs from 'fs';
 import path from 'path';
 import { defineConfig } from 'vite';
 
@@ -10,6 +11,18 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    // manifest.json points at anitube.png; Chrome refuses to load the extension without it.
+    {
+      name: 'require-extension-icon',
+      apply: 'build',
+      buildStart() {
+        if (!fs.existsSync(path.resolve(__dirname, 'public/anitube.png'))) {
+          this.error(
+            'public/anitube.png is missing. Add your icon (square PNG, 128x128 or larger); manifest.json references it.'
+          );
+        }
+      },
+    },
   ],
   resolve: {
     alias: { '@': path.resolve(__dirname, '.') },
