@@ -5,7 +5,7 @@ Crunchyroll) to your AniList. It carries its own dashboard: the toolbar icon ope
 and the full dashboard has the instructions, your login, the channel allowlist, the playlist cache
 and the scrobble log.
 
-## Install from the release (start here)
+## Install from the release
 
 > **The release contains a zip file. Inside it is the `AniTube` folder.**
 > You have to **unzip it first** and then **upload (load) that folder** into your browser as an
