@@ -1,0 +1,13 @@
+{
+  "id": "anitube-scrobbler",
+  "title": "AniTube Scrobbler",
+  "kind": "Browser Extension",
+  "year": "2026",
+  "summary": "Manifest V3 extension that scrobbles anime from official YouTube channels to AniList with an allowlist, cache, and log dashboard.",
+  "stack": ["TypeScript", "React 19", "Manifest V3", "GraphQL"],
+  "image": "../figures/anitube_official.png",
+  "imageAlt": "Official AniTube Scrobbler browser extension icon",
+  "isLogoMark": true,
+  "imageBgClass": "bg-[#181d28]!",
+  "repoUrl": "https://github.com/RustyUjjwal/AniTube"
+}
